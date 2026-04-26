@@ -1,0 +1,488 @@
+/* ==========================================================================
+   Archivo CSS exclusivo para la sección de Productos (productos.html)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES LOCALES (:root)
+   Reutilizamos las variables generales de Remasteres.CSS, pero definimos 
+   variables específicas solo para las tarjetas de productos.
+   -------------------------------------------------------------------------- */
+:root {
+    --card-bg: #ffffff; /* Fondo blanco para las tarjetas de productos */
+    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Sombra suave por defecto */
+    --card-shadow-hover: 0 20px 40px rgba(70, 4, 114, 0.15); /* Sombra morada al pasar el mouse */
+    
+    /* Colores para las etiquetas (badges) de los productos */
+    --badge-new: #4caf50; /* Verde para "Nuevo" */
+    --badge-sale: #f44336; /* Rojo para "Ofertas" */
+    --badge-popular: #ceba09; /* Dorado para "Popular" */
+    
+    /* Configuración de animación suave para todos los efectos (hover) */
+    --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Espacio superior para que el contenido no quede escondido detrás del menú fijo */
+.page-wrapper {
+    padding-top: 60px; 
+    background-color: var(--light-bg);
+}
+
+/* ==========================================================================
+   2. HERO SECTION PRODUCTOS (Banner principal de la página de productos)
+   ========================================================================== */
+.products-hero {
+    position: relative;
+    height: 60vh; /* Ocupa el 60% de la altura de la pantalla */
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    /* Imagen de fondo del banner de productos */
+    background-image: url('../IMG/mercancias\ 25.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax (fondo fijo al hacer scroll) */
+    color: var(--white);
+    overflow: hidden;
+}
+
+/* Capa oscura superpuesta a la imagen para que el texto blanco resalte */
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Degradado de morado a negro transparente */
+    background: linear-gradient(135deg, rgba(70, 4, 114, 0.9) 0%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: 1;
+}
+
+/* Contenedor del texto encima del banner */
+.products-hero-content {
+    position: relative;
+    z-index: 2; /* Para que quede sobre la capa oscura */
+    max-width: 800px;
+    padding: 0 20px;
+    animation: fadeInUp 1s ease-out; /* Animación de entrada */
+}
+
+/* Subtítulo pequeño sobre el título principal */
+.hero-subtitle {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 5px;
+}
+
+/* Título Gigante "Catálogo Ferva" */
+.products-hero-title {
+    font-family: var(--font-heading);
+    /* El tamaño se ajusta automáticamente según la pantalla (clamp) */
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra para resaltar */
+}
+
+/* Estilo para que la palabra "Ferva" tenga un color dorado degradado */
+.highlight-text {
+    background: var(--gradient-gold);
+    background-clip: text;
+    -webkit-background-clip: text; /* Necesario para navegadores Chrome/Safari */
+    -webkit-text-fill-color: transparent; /* Hace que el relleno del texto sea el degradado */
+    display: inline-block;
+}
+
+/* Texto de descripción en el banner */
+.products-hero-desc {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto 40px;
+    line-height: 1.6;
+}
+
+/* Flechita animada que indica al usuario que baje */
+.hero-scroll-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    animation: bounce 2s infinite; /* Llama a la animación de rebote repetidamente */
+}
+
+/* Línea de la flecha de scroll */
+.scroll-arrow {
+    width: 2px;
+    height: 30px;
+    background: var(--white);
+    position: relative;
+}
+
+/* Definición de la animación de entrada hacia arriba */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Definición de la animación de rebote constante para la flecha */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); } /* Sube 10px */
+    60% { transform: translateY(-5px); }  /* Sube 5px */
+}
+
+/* ==========================================================================
+   3. NAVEGACIÓN DE CATEGORÍAS (Barra de botones con Anclas)
+   ========================================================================== */
+/* La barra blanca debajo del banner que tiene los botones de categorías */
+.category-filter-nav {
+    background: var(--white);
+    padding: 20px 0;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+    position: sticky; /* Se pega a la pantalla al hacer scroll */
+    top: 60px; /* Se detiene debajo del menú principal que mide aprox 60px */
+    z-index: 100;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.filter-list {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none; /* Quita los puntos de la lista */
+    gap: 30px; /* Separación entre botones */
+    flex-wrap: wrap; /* Si no caben en una línea, pasan a la siguiente (en móviles) */
+    padding: 0 20px;
+}
+
+/* Botones de "Moños", "Pulseras", etc. */
+.filter-btn {
+    text-decoration: none;
+    color: #666;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 8px 16px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+/* Al pasar el mouse por los botones de categoría */
+.filter-btn:hover, .filter-btn:focus {
+    color: var(--primary-color); /* Texto morado */
+    background: rgba(70, 4, 114, 0.05); /* Fondo ligeramente morado */
+    border-color: rgba(70, 4, 114, 0.1);
+}
+
+/* ==========================================================================
+   4. DISTRIBUCIÓN GENERAL DE PRODUCTOS (LAYOUT)
+   ========================================================================== */
+/* Contenedor que agrupa todas las secciones de categorías */
+.catalog-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* Sección individual de cada categoría (ej: La sección de solo moños) */
+.product-category {
+    margin-bottom: 100px;
+    scroll-margin-top: 150px; /* IMPORTANTE: Al hacer clic en un enlace ancla (#moños), la página baja pero deja un margen arriba para que el menú fijo no tape el título de la categoría */
+}
+
+/* Cabecera de la categoría (Título y subtítulo) */
+.category-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.category-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.category-subtitle {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* Cuadrícula (Grid) para acomodar los productos de 3 o 4 por fila */
+.products-grid {
+    display: grid;
+    /* Crea las columnas automáticamente, con un tamaño mínimo de 280px */
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 40px 30px; /* Espacio entre filas 40px, entre columnas 30px */
+}
+
+/* ==========================================================================
+   5. TARJETAS DE PRODUCTOS (CARDS)
+   ========================================================================== */
+/* Estilo del cuadro blanco completo que envuelve cada producto */
+.product-card {
+    background: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden; /* Corta lo que sobresale de los bordes redondeados */
+    box-shadow: var(--card-shadow);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column; /* Organiza imagen arriba y texto abajo */
+    border: 1px solid rgba(0,0,0,0.02);
+}
+
+/* Animación de levantamiento de la tarjeta al hacer hover */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--card-shadow-hover);
+}
+
+/* Caja contenedora específica de la imagen del producto */
+.product-image-box {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* Truco CSS: Esto fuerza a que la caja sea un cuadrado perfecto (relación 1:1) */
+    overflow: hidden;
+    background: #f0f0f0;
+}
+
+/* La imagen física del producto */
+.product-img {
+    position: absolute; /* Se coloca sobre el padding cuadrado */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Llena el cuadrado sin estirarse raro */
+    transition: transform 0.6s ease;
+}
+
+/* Zoom lento a la imagen al pasar el mouse en la tarjeta completa */
+.product-card:hover .product-img {
+    transform: scale(1.1);
+}
+
+/* Asegura que el overlay morado de productos se vea (Reutilizado desde Remasteres.css) */
+.product-card:hover .overlay-info {
+    opacity: 1;
+}
+
+/* --- Etiquetas flotantes sobre la imagen (Ej: "Nuevo", "-20%") --- */
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Colores específicos de cada tipo de etiqueta */
+.badge-new { background-color: var(--badge-new); }
+.badge-sale { background-color: var(--badge-sale); }
+.badge-popular { background-color: var(--badge-popular); }
+
+/* --- Información del Producto debajo de la imagen --- */
+.product-info {
+    padding: 25px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Hace que la info ocupe todo el espacio restante para que todas las tarjetas midan igual de alto */
+}
+
+/* Nombre del artículo */
+.product-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--text-color);
+    margin-bottom: 10px;
+    transition: color 0.3s;
+}
+
+/* Al pasar el mouse por la tarjeta, el nombre del artículo se vuelve morado */
+.product-card:hover .product-name {
+    color: var(--primary-color);
+}
+
+/* Fila donde va el precio */
+.product-price-row {
+    margin-top: auto; /* Empuja el precio hasta el borde inferior de la tarjeta */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Estilo del precio actual */
+.product-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Símbolo "RD" del precio */
+.product-price small {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #888;
+}
+
+/* Estilo para precios anteriores (tachados) cuando hay ofertas */
+.product-price-old {
+    font-size: 0.95rem;
+    color: #aaa;
+    text-decoration: line-through; /* Línea de tachado */
+}
+
+/* ==========================================================================
+   6. BANNER PROMOCIONAL (Llamado a la acción de WhatsApp)
+   ========================================================================== */
+/* Caja morada grande al final de la página invitando a escribir por WhatsApp */
+.promo-banner {
+    max-width: 1100px;
+    margin: 50px auto 100px;
+    background: var(--gradient-purple);
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(70, 4, 114, 0.2);
+    min-height: 350px;
+}
+
+/* Área de texto dentro del banner promo */
+.promo-content {
+    flex: 1;
+    padding: 60px;
+    color: var(--white);
+    z-index: 2;
+}
+
+.promo-content h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    margin-bottom: 20px;
+}
+
+.promo-content p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+    opacity: 0.9;
+    max-width: 400px;
+}
+
+/* Botón dorado grande "Escribir a WhatsApp" */
+.btn-promo {
+    display: inline-block;
+    background: var(--secondary-color);
+    color: var(--white);
+    padding: 15px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(206, 186, 9, 0.3);
+}
+
+.btn-promo:hover {
+    background: var(--white); /* Se vuelve blanco al pasar el mouse */
+    color: var(--primary-color); /* Letra morada */
+    transform: translateY(-3px);
+    box-shadow: 0 15px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Imagen grande que decora el lado derecho del banner promo */
+.promo-img {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 50%; /* Ocupa la mitad derecha */
+    object-fit: cover;
+    /* Efecto de recorte diagonal (corte inclinado) en la imagen */
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+/* ==========================================================================
+   7. DISEÑO RESPONSIVO (Ajustes para Tablets y Teléfonos Móviles)
+   ========================================================================== */
+
+/* Tablets y pantallas medianas */
+@media (max-width: 900px) {
+    /* El banner promo pasa de estar horizontal a estar apilado (vertical) */
+    .promo-banner {
+        flex-direction: column; /* Apila el texto arriba y la imagen abajo */
+        border-radius: 20px;
+        margin: 40px 20px;
+    }
+    
+    .promo-content {
+        padding: 40px 30px;
+        text-align: center; /* Centra el texto */
+    }
+    
+    .promo-content p {
+        max-width: 100%;
+    }
+    
+    .promo-img {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        clip-path: none; /* Quita el corte inclinado */
+    }
+}
+
+/* Teléfonos móviles */
+@media (max-width: 600px) {
+    /* Reduce el título gigante "Catálogo Ferva" */
+    .products-hero-title {
+        font-size: 2.5rem;
+    }
+    
+    /* Permite que las tarjetas de productos se hagan más delgadas (240px min) */
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+    
+    /* Reduce el tamaño y espacio de los botones de navegación de categorías */
+    .filter-list {
+        gap: 15px;
+    }
+    
+    .filter-btn {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    
+    /* Títulos de las secciones "Moños", "Pulseras" más pequeños */
+    .category-title {
+        font-size: 2rem;
+    }
+}

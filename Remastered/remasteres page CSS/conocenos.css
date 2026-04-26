@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Estilos Profesionales exclusivos para Conocenos.html
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES LOCALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+    /* Controla la velocidad y el estilo de las animaciones (hover, etc) */
+    --transition-smooth: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Colores transparentes (efecto vidrio) */
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+}
+
+/* Espacio superior para que el contenido no quede debajo del menú fijo */
+.page-wrapper {
+    padding-top: 60px;
+    background-color: var(--light-bg);
+}
+
+/* ==========================================================================
+   2. ABOUT HERO (Banner principal de la página Conócenos)
+   ========================================================================== */
+.about-hero {
+    position: relative;
+    height: 60vh; /* Ocupa el 60% de la altura de la pantalla */
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Imagen de fondo del banner "Conócenos" */
+.about-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../IMG/mercancias\ 19.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Efecto Parallax (fondo fijo) */
+    z-index: 1;
+    filter: brightness(0.65); /* Oscurece la imagen un 35% para que se lea el texto */
+}
+
+/* Contenedor del texto sobre el banner */
+.about-hero-content {
+    position: relative;
+    z-index: 2; /* Para que quede encima de la imagen oscura */
+    max-width: 800px;
+    padding: 0 20px;
+    color: var(--white);
+    animation: fadeInUp 1s ease-out; /* Animación de entrada */
+}
+
+/* Pequeño subtítulo "Sobre Nosotros" */
+.about-subtitle {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--secondary-color); /* Dorado */
+    margin-bottom: 15px;
+    border-bottom: 2px solid var(--secondary-color); /* Rayita dorada debajo */
+    padding-bottom: 5px;
+}
+
+/* Título Gigante "Nuestra Esencia" */
+.about-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3.5rem, 6vw, 5rem); /* Ajuste automático del tamaño de letra */
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    text-shadow: 0 5px 15px rgba(0,0,0,0.3); /* Sombra para resaltar en la foto */
+}
+
+/* Descripción debajo del título */
+.about-desc {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.95);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   3. NUESTRA HISTORIA (Sección de texto a la izquierda, imagen a la derecha)
+   ========================================================================== */
+.historia-section {
+    padding: 100px 20px;
+    background: var(--white);
+    position: relative;
+}
+
+.historia-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex; /* Coloca el texto y la imagen uno al lado del otro */
+    align-items: center;
+    gap: 60px; /* Separación entre el texto y la imagen */
+}
+
+/* Columna del texto de la historia */
+.historia-texto {
+    flex: 1; /* Ocupa la mitad del espacio */
+}
+
+.historia-texto h2 {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--primary-color); /* Morado */
+    margin-bottom: 30px;
+    position: relative;
+}
+
+/* Rayita dorada debajo del título "Nuestra Historia" */
+.historia-texto h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+.historia-texto p {
+    font-size: 1.15rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* Estilo para la "firma" de los fundadores al final del texto */
+.firma {
+    margin-top: 40px;
+    padding-left: 20px;
+    border-left: 4px solid var(--secondary-color); /* Línea dorada a la izquierda de la firma */
+}
+
+.firma-nombre {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+.firma-puesto {
+    color: #888;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Columna de la imagen de la historia */
+.historia-imagen {
+    flex: 1; /* Ocupa la otra mitad del espacio */
+    position: relative;
+    padding: 20px;
+}
+
+/* La imagen en sí */
+.img-historia {
+    width: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 2; /* Para quedar encima de la decoración cuadrada */
+    transition: var(--transition-smooth);
+}
+
+.img-historia:hover {
+    transform: translateY(-10px); /* Sube ligeramente al pasar el mouse */
+}
+
+/* Cuadrado morado decorativo que se asoma por detrás de la imagen de la historia */
+.img-decoration {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 60%;
+    background: var(--gradient-purple);
+    border-radius: 20px;
+    z-index: 1; /* Queda detrás de la imagen */
+    opacity: 0.15; /* Casi transparente */
+    transform: translate(15px, -15px); /* Desfasado hacia la esquina superior derecha */
+}
+
+/* ==========================================================================
+   4. MISIÓN, VISIÓN, VALORES (Tarjetas de 3 columnas)
+   ========================================================================== */
+.mvv-section {
+    padding: 100px 20px;
+    background: var(--light-bg);
+    position: relative;
+}
+
+/* Contenedor Grid para las 3 tarjetas */
+.mvv-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Crea 3 columnas automáticas */
+    gap: 40px;
+}
+
+/* Estilo de cada tarjeta blanca */
+.mvv-card {
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+    text-align: center;
+    transition: var(--transition-smooth);
+    border: 1px solid rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Efecto al pasar el mouse por una tarjeta */
+.mvv-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(70, 4, 114, 0.1);
+}
+
+/* Tarjeta especial "Visión" (Para que la del medio resalte siendo morada en lugar de blanca) */
+.mvv-card-highlight {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* Íconos (Diana, Ojo, Diamante) dentro de las tarjetas */
+.mvv-icon {
+    font-size: 3rem;
+    color: var(--secondary-color); /* Dorado */
+    margin-bottom: 25px;
+}
+
+/* En la tarjeta morada (Visión), el ícono se vuelve blanco para que se vea */
+.mvv-card-highlight .mvv-icon {
+    color: var(--white);
+}
+
+/* Títulos de las tarjetas (Misión, Visión...) */
+.mvv-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.mvv-card-highlight h3 {
+    color: var(--white);
+}
+
+/* Texto de las tarjetas */
+.mvv-card p {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+.mvv-card-highlight p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Lista de valores (Calidad, Innovación...) en la tercera tarjeta */
+.valores-lista {
+    list-style: none; /* Quita los puntos por defecto */
+    text-align: left;
+    margin-top: 10px;
+}
+
+.valores-lista li {
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+    color: #666;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Agrega un punto dorado personalizado al inicio de cada valor */
+.valores-lista li::before {
+    content: "•";
+    color: var(--secondary-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.valores-lista strong {
+    color: var(--text-color);
+    margin-right: 5px;
+}
+
+/* ==========================================================================
+   5. SECCIÓN FINAL DE CALIDAD (Banner para invitar al catálogo)
+   ========================================================================== */
+.calidad-section {
+    position: relative;
+    padding: 120px 20px;
+    background-image: url('../IMG/mercancias\ 21.jpg'); /* Imagen de fondo */
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax */
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Capa morada oscura sobre la imagen de fondo */
+.calidad-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(70, 4, 114, 0.85);
+    z-index: 1;
+}
+
+/* Contenido de texto centrado */
+.calidad-contenido {
+    position: relative;
+    z-index: 2; /* Sobre la capa morada */
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--white);
+}
+
+.calidad-contenido h2 {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.calidad-contenido p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    opacity: 0.95;
+}
+
+/* Botón dorado "Explorar Catálogo" */
+.btn-primary {
+    display: inline-block;
+    background: var(--secondary-color); /* Dorado */
+    color: var(--white);
+    padding: 16px 40px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(206, 186, 9, 0.3);
+}
+
+/* Efecto al pasar el mouse por el botón "Explorar Catálogo" */
+.btn-primary:hover {
+    background: var(--white);
+    color: var(--primary-color); /* Letra morada */
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================================================
+   6. ANIMACIONES Y DISEÑO RESPONSIVO
+   ========================================================================== */
+
+/* Animación de entrada suave desde abajo */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Para pantallas medianas (Tablets) */
+@media (max-width: 900px) {
+    /* La sección de Nuestra historia (texto e imagen) se apila verticalmente */
+    .historia-container {
+        flex-direction: column;
+        gap: 40px;
+    }
+    
+    /* Oculta la decoración cuadrada detrás de la imagen en móvil */
+    .img-decoration {
+        display: none;
+    }
+    
+    .historia-texto h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Para teléfonos móviles */
+@media (max-width: 600px) {
+    /* Ajusta tamaños de letras para que no sean tan enormes */
+    .about-title {
+        font-size: 2.8rem;
+    }
+    
+    .calidad-contenido h2 {
+        font-size: 2.2rem;
+    }
+    
+    .historia-texto p, .mvv-card p {
+        font-size: 1rem;
+    }
+}

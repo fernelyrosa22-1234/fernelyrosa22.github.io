@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica del documento y codificación de caracteres (para soportar acentos y ñ) -->
+    <meta charset="UTF-8">
+    <!-- Viewport para que la página sea responsiva (se adapte a móviles y diferentes tamaños de pantalla) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña en el navegador web -->
+    <title>Ferva Accesorios</title>
+    <!-- Ícono que aparece en la pestaña del navegador (Favicon) -->
+    <link rel="icon" type="image/png" href="../IMG/LOgo antiguo.png ">
+    <!-- Enlace al archivo de estilos CSS que le da diseño y colores a esta página -->
+    <link rel="stylesheet" href="../remasteres page CSS/Remasteres.CSS">
+    <!-- Enlaces a Google Fonts para importar las fuentes tipográficas 'Inter' y 'Outfit' -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Encabezado de la página (Header) que contiene el menú de navegación principal -->
+    <header class="panel">
+        <div class="panel-container">
+            <!-- Menú de navegación con enlaces a las otras páginas principales del sitio -->
+            <nav class="panel-links">
+                <a href="Remastered.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="conocenos.html">Conócenos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Sección Hero: La primera sección visible al cargar la página (Banner principal de bienvenida) -->
+    <section id="inicio" class="hero-section">
+        <!-- Logo flotante dentro de la sección principal -->
+        <img class="floating-logo" src="../IMG/LOgo antiguo.png" alt="Logo Ferva Antiguo">
+        <div class="hero-content">
+            <!-- Contenedor del título principal y eslogan de la marca -->
+            <div class="titulos-principales">
+                <h1 class="Titulo-secundario">
+                    <span class="titulo_1">Ferva</span>
+                    Accesorios
+                </h1>
+                <p class="Eslogan">Brilla con estilo, Brilla con Ferva</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de características: Muestra los beneficios o ventajas principales de comprar en la marca -->
+    <section class="features-section">
+        <div class="features-container">
+            <!-- Caja individual de característica: Calidad -->
+            <div class="feature-box">
+                <div class="feature-icon"></div>
+                <h3>Calidad Premium</h3>
+                <p>Materiales seleccionados meticulosamente para garantizar la máxima durabilidad y un acabado espectacular.</p>
+            </div>
+            <!-- Caja individual de característica: Diseño -->
+            <div class="feature-box">
+                <div class="feature-icon"></div>
+                <h3>Diseño Exclusivo</h3>
+                <p>Piezas únicas creadas por diseñadores apasionados para que resplandezcas y destaques en cualquier lugar.</p>
+            </div>
+            <!-- Caja individual de característica: Envíos -->
+            <div class="feature-box">
+                <div class="feature-icon"></div>
+                <h3>Envío Seguro</h3>
+                <p>Empaque diseñado para proteger tus joyas. Envíos rápidos y garantizados directo hasta tu puerta.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Productos Destacados: Muestra una vista previa de las categorías principales en la página de inicio -->
+    <section class="productos-section" id="destacados">
+        <!-- Título de la sección de productos -->
+        <h2 class="Titulo_principal_De__seccion_de_productos">Nuestros productos destacados</h2>
+        <div class="todo">
+            <!-- Contenedor general que agrupa las tarjetas de productos -->
+            <div class="Productos_de_galeria" id="Productos de galeria">
+                <div class="imagenes_galeria">
+                    
+                    <!-- Tarjeta de Producto 1: Categoría Moños -->
+                    <div class="Carta_de_productos_3">
+                        <!-- Enlace que activa el modal (ventana emergente) al hacer clic en la imagen -->
+                        <a href="../IMG/mercancias 11.jpg" class="RDRP" target="_blank">
+                            <img src="../IMG/mercancias 11.jpg" alt="Moños" class="IPD">
+                            <!-- Overlay (capa sobrepuesta) que aparece al pasar el mouse (hover) mostrando botones de acción -->
+                            <div class="overlay-info">
+                                <span class="btn-ampliar">🔍 Ampliar</span>
+                                <!-- Botón "Ordenar" que redirige a un chat de WhatsApp con el número de contacto -->
+                                <span class="btn-ordenar" onclick="window.open('https://wa.me/18094205945', '_blank'); event.stopPropagation(); event.preventDefault();">🛒 Ordenar</span>
+                                <p class="breve-info">Elegancia y distinción en cada detalle para tu cabello.</p>
+                            </div>
+                        </a>
+                        <!-- Información descriptiva debajo de la imagen con enlace a la página de productos (categoría específica) -->
+                        <div class="IFMP">
+                            <h3 class="producto-nombre">Moños</h3>
+                            <a href="productos.html#monos" class="RDRPP">Ir a categoría</a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de Producto 2: Categoría Pulseras -->
+                    <div class="Carta_de_productos_3">
+                        <a href="../IMG/mercancias 5.jpg" class="RDRP" target="_blank">
+                            <img src="../IMG/mercancias 5.jpg" alt="Pulseras" class="IPD">
+                            <div class="overlay-info">
+                                <span class="btn-ampliar">🔍 Ampliar</span>
+                                <!-- Botón "Ordenar" hacia WhatsApp -->
+                                <span class="btn-ordenar" onclick="window.open('https://wa.me/18094205945', '_blank'); event.stopPropagation(); event.preventDefault();">🛒 Ordenar</span>
+                                <p class="breve-info">Brazaletes únicos que cuentan tu historia con estilo.</p>
+                            </div>
+                        </a>
+                        <div class="IFMP">
+                            <h3 class="producto-nombre">Pulseras</h3>
+                            <a href="productos.html#pulseras" class="RDRPP">Ir a categoría</a>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta de Producto 3: Categoría Accesorios -->
+                    <div class="Carta_de_productos_3">
+                        <a href="../IMG/mercancias 17.jpg" class="RDRP" target="_blank">
+                            <img src="../IMG/mercancias 12.jpg" alt="Accesorios" class="IPD">
+                            <div class="overlay-info">
+                                <span class="btn-ampliar">🔍 Ampliar</span>
+                                <!-- Botón "Ordenar" hacia WhatsApp -->
+                                <span class="btn-ordenar" onclick="window.open('https://wa.me/18094205945', '_blank'); event.stopPropagation(); event.preventDefault();">🛒 Ordenar</span>
+                                <p class="breve-info">Complementos resplandecientes para brillar día a día.</p>
+                            </div>
+                        </a>
+                        <div class="IFMP">
+                            <h3 class="producto-nombre">Accesorios</h3>
+                            <a href="productos.html#varios" class="RDRPP">Ir a categoría</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Banner intermedio: Una sección visual decorativa para separar contenido, con el nombre de la marca de fondo -->
+    <section class="banner-intermedio">
+        <h1 class="Imagen_titulo">Ferva</h1>
+        <div class="imagen_despues"></div>
+    </section>
+
+    <!-- Sección "Conócenos": Bloque informativo sobre los valores corporativos de la empresa -->
+    <section id="conocenos" class="seccion-conocenos-wrapper">
+        <h2 class="Seccion-Conocenos-Titulo">Conócenos</h2>
+        <div class="Cartas">
+            <!-- Tarjeta de Misión -->
+            <div class="cartas-item">
+                <h3>Misión</h3>
+                <p>Ser una marca confiable en accesorios de moda, ofreciendo productos de alta calidad y diseño único que empoderen la individualidad y el estilo de nuestros clientes en cada ocasión.</p>
+            </div>
+            <!-- Tarjeta de Visión -->
+            <div class="cartas-item">
+                <h3>Visión</h3>
+                <p>Expandir nuestra presencia nacional, siendo reconocidos por la innovación sostenible y por establecer nuevas tendencias que definan el futuro de la joyería y los accesorios personales.</p>
+            </div>
+            <!-- Tarjeta de Valores -->
+            <div class="cartas-item">
+                <h3>Valores</h3>
+                <p>
+                    <strong>Calidad:</strong> Garantía en cada pieza.<br>
+                    <strong>Innovación:</strong> Creación constante de nuevos diseños.<br>
+                    <strong>Integridad:</strong> Transparencia en todas nuestras operaciones.<br>
+                    <strong>Pasión:</strong> Amor por lo que hacemos.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página (Footer): Contiene enlaces rápidos, datos de contacto y copyright que se muestra al final de todo -->
+    <footer class="pie-pagina">
+        <div class="footer-contenido">
+            <!-- Sección 1 del footer: Marca y Eslogan -->
+            <div class="footer-seccion">
+                <h3>Ferva Accesorios</h3>
+                <p>Brilla con estilo, Brilla con Ferva.</p>
+            </div>
+            <!-- Sección 2 del footer: Enlaces de navegación rápida -->
+            <div class="footer-seccion">
+                <h3>Enlaces Rápidos</h3>
+                <div class="footer-links">
+                    <a href="Remastered.html">Inicio</a>
+                    <a href="productos.html">Productos</a>
+                    <a href="conocenos.html">Conócenos</a>
+                </div>
+            </div>
+            <!-- Sección 3 del footer: Información de contacto directo (Email y Teléfono) -->
+            <div class="footer-seccion">
+                <h3>Contacto</h3>
+                <p>Email: fernelyrosa22@gmail.com</p>
+                <p>Teléfono: 809-420-5945</p>
+            </div>
+        </div>
+        <!-- Derechos de autor (Copyright) en la parte inferior del footer -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ferva Accesorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para Ampliar Imágenes: Es la ventana emergente oculta que se muestra al hacer clic en el botón "Ampliar" de un producto -->
+    <div id="imageModal" class="modal-overlay">
+        <!-- Contenedor blanco o visible del modal -->
+        <div class="modal-content">
+            <!-- Botón (X) en la esquina para cerrar el modal -->
+            <span class="modal-close">&times;</span>
+            <!-- Etiqueta de imagen donde se cargará dinámicamente (vía JS) la imagen a mostrar en grande -->
+            <img id="modalImage" src="" alt="Imagen ampliada">
+            <!-- Espacio para mostrar la descripción de la imagen seleccionada -->
+            <div id="modalInfo" class="modal-info"></div>
+        </div>
+    </div>
+
+    <!-- Script externo que maneja funciones de accesibilidad u otros comportamientos globales -->
+    <script src="../JS/accessibility.js"></script>
+
+    <!-- Script interno en JavaScript para dar interactividad a la galería de productos (abrir y cerrar el modal) -->
+    <script>
+        // DOMContentLoaded asegura que el código JavaScript se ejecute solo cuando todo el HTML haya terminado de cargar
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referencias a los elementos del Modal en el HTML para poder manipularlos
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalInfo = document.getElementById('modalInfo');
+            const closeBtn = document.querySelector('.modal-close');
+
+            // Selecciona todos los enlaces de imágenes de productos (que tienen la clase .RDRP)
+            document.querySelectorAll('.RDRP').forEach(link => {
+                // Añade un evento 'click' a cada uno de esos enlaces
+                link.addEventListener('click', function (e) {
+                    e.preventDefault(); // Evita que el navegador abra el enlace en una nueva pestaña
+                    
+                    // Toma la ruta de la imagen (del atributo href) y la asigna a la imagen dentro del modal
+                    modalImg.src = this.getAttribute('href');
+                    
+                    // Toma el texto descriptivo (.breve-info) de la tarjeta y lo asigna al texto dentro del modal
+                    modalInfo.textContent = this.querySelector('.breve-info').textContent;
+                    
+                    // Añade la clase 'active' al modal, lo que cambia su estilo CSS para que sea visible en pantalla
+                    modal.classList.add('active');
+                });
+            });
+
+            // Función para cerrar el modal
+            const closeModal = () => {
+                modal.classList.remove('active'); // Oculta el modal quitando la clase 'active'
+                // Espera 300ms (el tiempo de la animación de cierre en CSS) antes de limpiar la URL de la imagen para que no parpadee
+                setTimeout(() => { modalImg.src = ''; }, 300); 
+            };
+
+            // Evento para cerrar el modal al hacer clic en el botón 'X'
+            closeBtn.addEventListener('click', closeModal);
+            
+            // Evento para cerrar el modal si el usuario hace clic fuera del contenido (en el fondo oscuro u overlay)
+            modal.addEventListener('click', function (e) {
+                if (e.target === this) { // Solo cierra si el clic fue exactamente en el fondo negro, no dentro del recuadro blanco
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

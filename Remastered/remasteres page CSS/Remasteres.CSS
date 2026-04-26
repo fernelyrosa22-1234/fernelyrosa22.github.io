@@ -1,0 +1,917 @@
+/* --------------------------------------------------------------------------
+   1. VARIABLES GLOBALES (:root)
+   -------------------------------------------------------------------------- */
+:root {
+    --primary-color: #460472;
+    /* Morado principal de la marca */
+    --secondary-color: #ceba09;
+    /* Dorado/Amarillo secundario para acentos */
+    --text-color: #333333;
+    /* Color oscuro para el texto principal, más suave que el negro puro */
+    --light-bg: #f9f9fb;
+    /* Color de fondo claro para secciones para que no sean 100% blancas */
+    --white: #ffffff;
+    /* Blanco puro */
+    --font-heading: 'Outfit', sans-serif;
+    /* Fuente utilizada para todos los Títulos */
+    --font-body: 'Inter', sans-serif;
+    /* Fuente utilizada para los párrafos y textos normales */
+
+    /* Degradados para fondos y detalles */
+    --gradient-gold: linear-gradient(135deg, #ceba09 0%, #ebb62d 100%);
+    --gradient-purple: linear-gradient(135deg, #460472 0%, #6b14a6 100%);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET Y ESTILOS BASE
+   Eliminación de márgenes por defecto de los navegadores para tener control total.
+   -------------------------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Asegura que el padding no afecte el ancho total de las cajas */
+}
+
+html {
+    scroll-behavior: smooth;
+    /* Hace que el desplazamiento al hacer clic en enlaces internos sea suave */
+}
+
+body {
+    font-family: var(--font-body);
+    /* Aplica la fuente Inter a todo el cuerpo */
+    color: var(--text-color);
+    background-color: var(--light-bg);
+    line-height: 1.6;
+    /* Espaciado entre líneas para mejor lectura */
+}
+
+/* --------------------------------------------------------------------------
+   3. ENCABEZADO (HEADER / NAVEGACIÓN)
+   El menú que se queda fijo en la parte superior de la pantalla.
+   -------------------------------------------------------------------------- */
+.panel {
+    position: fixed;
+    /* Lo fija en la pantalla para que no se pierda al hacer scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    /* Asegura que el menú siempre esté por encima de cualquier otra imagen o texto */
+    background: rgba(255, 255, 255, 0.85);
+    /* Fondo blanco con un poco de transparencia */
+    backdrop-filter: blur(15px);
+    /* Efecto de cristal borroso (glassmorphism) */
+    -webkit-backdrop-filter: blur(15px);
+    /* Para soporte en Safari */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    /* Sombra sutil debajo del menú */
+    padding: 15px 0;
+    /* Espacio arriba y abajo dentro del menú */
+    transition: all 0.3s ease;
+    /* Animación suave para cualquier cambio */
+}
+
+.panel-container {
+    max-width: 1200px;
+    /* Ancho máximo del menú para pantallas gigantes */
+    margin: 0 auto;
+    /* Centra el contenedor del menú */
+    display: flex;
+    justify-content: center;
+    /* Centra los enlaces horizontalmente */
+    align-items: center;
+    /* Centra los enlaces verticalmente */
+    padding: 0 20px;
+}
+
+.panel-links {
+    display: flex;
+    gap: 40px;
+    /* Separación de 40px entre cada enlace (Inicio, Productos, etc) */
+}
+
+/* Estilos individuales para los enlaces del menú */
+.panel-links a {
+    text-decoration: none;
+    /* Quita el subrayado feo de los enlaces */
+    color: var(--primary-color);
+    /* Color morado de los enlaces */
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.1rem;
+    position: relative;
+    /* Necesario para la línea dorada que aparece al pasar el mouse */
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* La línea dorada debajo del enlace que aparece al pasar el mouse */
+.panel-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    /* Empieza con ancho 0 (oculta) */
+    height: 2px;
+    background: var(--gradient-gold);
+    /* Usa el degradado dorado */
+    transition: width 0.3s ease;
+    /* Animación para que la línea crezca suavemente */
+}
+
+/* Cuando el usuario pasa el mouse sobre el enlace (hover) */
+.panel-links a:hover::after {
+    width: 100%;
+    /* La línea crece a tamaño completo */
+}
+
+.panel-links a:hover {
+    color: var(--secondary-color);
+    /* El texto se vuelve dorado */
+}
+
+/* --------------------------------------------------------------------------
+   4. SECCIÓN HERO (BANNER PRINCIPAL DE INICIO)
+   La primera imagen gigante que ves al entrar a Remastered.html
+   -------------------------------------------------------------------------- */
+.hero-section {
+    position: relative;
+    min-height: 100vh;
+    /* Ocupa el 100% de la altura de la pantalla visible */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px 50px;
+    /* Espacio extra arriba para que el menú fijo no tape el contenido */
+    /* Imagen de fondo con una capa blanca semi-transparente para que el texto sea legible */
+    background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 1)), url('../IMG/premium_photo-1664288966401-a533f862d3a0.avif');
+    background-size: cover;
+    /* Hace que la imagen cubra todo el espacio sin deformarse */
+    background-position: center;
+    /* Centra la imagen */
+    background-attachment: fixed;
+    /* Efecto Parallax: la imagen se queda quieta al hacer scroll */
+    overflow: hidden;
+}
+
+/* Animación de entrada para el texto del banner */
+.hero-content {
+    max-width: 800px;
+    animation: fadeInDown 1s ease-out forwards;
+    /* Llama a la animación 'fadeInDown' */
+}
+
+/* Definición de la animación de aparición desde arriba */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Estilo para el logo circular que flota en la esquina superior izquierda */
+.floating-logo {
+    position: absolute;
+    top: 18%;
+    left: 4%;
+    width: 150px;
+    max-width: 25vw;
+    aspect-ratio: 1 / 1;
+    /* Asegura que sea un círculo perfecto */
+    object-fit: cover;
+    border-radius: 50%;
+    /* Hace redonda la imagen */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    /* Sombra debajo del logo */
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Efecto rebote */
+    z-index: 10;
+}
+
+/* Efecto al pasar el mouse por el logo flotante */
+.floating-logo:hover {
+    transform: scale(1.1) rotate(-5deg);
+    /* Crece un poco y se inclina */
+}
+
+/* Título Gigante "Ferva Accesorios" */
+.Titulo-secundario {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    /* Tamaño gigante */
+    font-weight: 300;
+    /* Letra delgada */
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+/* Resalta la palabra "Ferva" en negrita y color morado */
+.titulo_1 {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* Eslogan debajo del título gigante */
+.Eslogan {
+    font-size: 1.5rem;
+    color: #555;
+    font-weight: 400;
+    letter-spacing: 1px;
+    /* Espacio entre letras */
+}
+
+/* --------------------------------------------------------------------------
+   5. SECCIÓN DE PRODUCTOS DESTACADOS
+   Muestra un resumen de las categorías en la página de inicio
+   -------------------------------------------------------------------------- */
+.productos-section {
+    padding: 100px 20px;
+    background-color: var(--white);
+    /* Fondo blanco limpio para los productos */
+    text-align: center;
+}
+
+/* Título de la sección "Nuestros productos destacados" */
+.Titulo_principal_De__seccion_de_productos {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Línea dorada pequeña debajo del título */
+.Titulo_principal_De__seccion_de_productos::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    /* Lo centra exactamente */
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+/* Contenedor tipo Grid para organizar las tarjetas de productos en varias columnas */
+.imagenes_galeria {
+    display: grid;
+    /* Crea columnas automáticas que no sean menores a 300px */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    /* Separación entre tarjetas */
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Tarjeta individual de producto (El cuadro blanco completo) */
+.Carta_de_productos_3 {
+    background: var(--white);
+    border-radius: 20px;
+    /* Bordes redondeados */
+    overflow: hidden;
+    /* Corta la imagen si sobresale de los bordes redondeados */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    /* Sombra suave para efecto de elevación */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+/* Efecto al pasar el mouse por encima de la tarjeta del producto */
+.Carta_de_productos_3:hover {
+    transform: translateY(-15px);
+    /* Se levanta hacia arriba */
+    box-shadow: 0 20px 40px rgba(70, 4, 114, 0.15);
+    /* La sombra se hace morada y más grande */
+    border-color: rgba(70, 4, 114, 0.1);
+}
+
+/* Contenedor del enlace de la imagen */
+.RDRP {
+    display: block;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Imagen principal del producto dentro de la tarjeta */
+.IPD {
+    width: 100%;
+    /* Ocupa el ancho total de la tarjeta */
+    aspect-ratio: 1 / 1;
+    /* Hace que la imagen sea perfectamente cuadrada */
+    object-fit: cover;
+    /* Rellena el cuadrado sin deformarse, recortando si es necesario */
+    transition: transform 0.6s ease;
+    /* Transición para el zoom */
+}
+
+/* Efecto zoom in lento de la imagen al pasar el mouse en la tarjeta */
+.Carta_de_productos_3:hover .IPD {
+    transform: scale(1.08);
+}
+
+/* Capa morada oscura con texto y botones que aparece sobre la imagen (Overlay) */
+.overlay-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(70, 4, 114, 0.85);
+    /* Morado con 85% de opacidad */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    text-align: center;
+    color: var(--white);
+    opacity: 0;
+    /* Completamente invisible por defecto */
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+/* Hacer visible la capa morada al pasar el mouse sobre la tarjeta */
+.Carta_de_productos_3:hover .overlay-info {
+    opacity: 1;
+}
+
+/* Botón "Ampliar" que aparece dentro del overlay morado */
+.btn-ampliar {
+    background: var(--white);
+    color: var(--primary-color);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.btn-ampliar:hover {
+    background: var(--gradient-gold);
+    /* Se vuelve dorado */
+    color: var(--white);
+    transform: scale(1.05);
+    /* Crece un poquito */
+}
+
+/* Botón "Ordenar" (WhatsApp) que aparece dentro del overlay morado */
+.btn-ordenar {
+    background: #25D366;
+    /* Verde oficial de WhatsApp */
+    color: var(--white);
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-bottom: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: background 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.btn-ordenar:hover {
+    background: #128C7E;
+    /* Verde más oscuro al pasar el mouse */
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* Breve descripción del producto dentro de la capa morada */
+.breve-info {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    font-family: var(--font-body);
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* Sección blanca debajo de la imagen (Información de la tarjeta: Título y Enlace a categoría) */
+.IFMP {
+    padding: 25px 20px;
+    background: var(--white);
+    position: relative;
+    z-index: 3;
+}
+
+/* Nombre de la categoría (Ej. "Moños", "Pulseras") */
+.producto-nombre {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--text-color);
+    margin-bottom: 8px;
+}
+
+/* Enlace "Ir a categoría" debajo del nombre del producto */
+.RDRPP {
+    font-size: 0.9rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-block;
+    transition: color 0.3s ease;
+}
+
+.RDRPP:hover {
+    color: var(--secondary-color);
+}
+
+/* --------------------------------------------------------------------------
+   6. BANNER INTERMEDIO
+   La franja decorativa con el nombre gigante "FERVA" de fondo
+   -------------------------------------------------------------------------- */
+.banner-intermedio {
+    position: relative;
+    height: 450px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Oculta lo que se salga de la caja */
+}
+
+/* Imagen de fondo del banner intermedio */
+.imagen_despues {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url("../IMG/muestra\ background\ img.avif");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Efecto Parallax (Imagen quieta) */
+    z-index: 1;
+}
+
+/* Capa morada transparente sobre la imagen de fondo */
+.banner-intermedio::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(70, 4, 114, 0.5);
+    /* Morado al 50% de opacidad */
+    z-index: 2;
+}
+
+/* Texto Gigante "FERVA" */
+.Imagen_titulo {
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    color: var(--white);
+    z-index: 3;
+    /* Sobre la capa de color */
+    position: relative;
+    letter-spacing: 8px;
+    /* Mucho espacio entre letras para estilo premium */
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    /* Sombra de texto fuerte */
+    text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   7. SECCIÓN CONÓCENOS (Misión, Visión, Valores)
+   Cajas de información corporativa en la página de inicio
+   -------------------------------------------------------------------------- */
+.seccion-conocenos-wrapper {
+    padding: 100px 20px;
+    background-color: var(--light-bg);
+    text-align: center;
+}
+
+.Seccion-Conocenos-Titulo {
+    font-family: var(--font-heading);
+    font-size: 2.8rem;
+    color: var(--primary-color);
+    margin-bottom: 60px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Rayita dorada bajo el título "Conócenos" */
+.Seccion-Conocenos-Titulo::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+}
+
+/* Grid contenedor de las 3 tarjetas de Misión, Visión, Valores */
+.Cartas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Tarjeta individual corporativa */
+.cartas-item {
+    background: var(--white);
+    padding: 45px 35px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-top: 5px solid var(--secondary-color);
+    /* Borde superior grueso dorado */
+    text-align: left;
+    /* Alinea el texto de las cartas a la izquierda */
+}
+
+/* Efecto al pasar mouse sobre las tarjetas de Conócenos */
+.cartas-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.cartas-item h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.cartas-item p {
+    font-size: 1.05rem;
+    color: #555;
+    line-height: 1.8;
+}
+
+.cartas-item strong {
+    color: var(--text-color);
+}
+
+/* --------------------------------------------------------------------------
+   8. SECCIÓN FEATURES (Características: Calidad, Diseño, Envío)
+   Tres iconos explicativos debajo del Hero
+   -------------------------------------------------------------------------- */
+.features-section {
+    padding: 80px 20px 40px;
+    background-color: var(--white);
+    text-align: center;
+}
+
+.features-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    /* 3 columnas en PC */
+    gap: 40px;
+}
+
+.feature-box {
+    padding: 30px;
+    border-radius: 15px;
+    background: var(--light-bg);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+.feature-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.feature-box h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.feature-box p {
+    color: #666;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   9. NEWSLETTER SECTION (Suscribirse a boletín) - Actualmente no está en el HTML, pero lista por si acaso.
+   -------------------------------------------------------------------------- */
+.newsletter-section {
+    padding: 80px 20px;
+    background: linear-gradient(135deg, rgba(70, 4, 114, 0.05) 0%, rgba(206, 186, 9, 0.05) 100%);
+    text-align: center;
+    border-top: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.newsletter-content {
+    max-width: 700px;
+    margin: 0 auto;
+    background: var(--white);
+    padding: 50px 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(70, 4, 114, 0.08);
+}
+
+.newsletter-content h2 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+}
+
+.newsletter-content p {
+    color: #555;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.newsletter-form input:focus {
+    border-color: var(--primary-color);
+}
+
+.newsletter-form .btn-subscribe {
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 15px 35px;
+    border-radius: 30px;
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.newsletter-form .btn-subscribe:hover {
+    background: var(--secondary-color);
+    color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 600px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. PIE DE PÁGINA (FOOTER)
+   Sección morada final que sale en todas las páginas
+   -------------------------------------------------------------------------- */
+.pie-pagina {
+    background: var(--gradient-purple);
+    /* Fondo morado oscuro elegante */
+    color: var(--white);
+    /* Texto blanco */
+    padding: 70px 20px 20px;
+    font-family: var(--font-body);
+}
+
+.footer-contenido {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Distribuye en columnas automáticas */
+    gap: 50px;
+    margin-bottom: 50px;
+}
+
+.footer-seccion h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    position: relative;
+    display: inline-block;
+}
+
+/* Rayita dorada debajo de cada título del footer */
+.footer-seccion h3::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--secondary-color);
+}
+
+.footer-seccion p {
+    color: rgba(255, 255, 255, 0.85);
+    /* Texto blanco ligeramente grisáceo */
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    /* Coloca los enlaces uno debajo de otro */
+    gap: 12px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: inline-block;
+    font-size: 1.05rem;
+}
+
+/* Efecto al pasar el mouse en enlaces del footer: flecha invisible empuja a la derecha */
+.footer-links a:hover {
+    color: var(--white);
+    transform: translateX(8px);
+}
+
+/* Fila de copyright "Derechos Reservados" */
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Línea divisoria súper tenue */
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. DISEÑO RESPONSIVO (TELÉFONOS Y TABLETS)
+   Media queries: Estas reglas SOLO se aplican en pantallas pequeñas
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+
+    /* Reduce el espacio entre enlaces del menú en móvil */
+    .panel-links {
+        gap: 20px;
+    }
+
+    /* El logo flotante se centra en pantallas pequeñas */
+    .floating-logo {
+        top: 14%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+    }
+
+    .floating-logo:hover {
+        transform: translateX(-50%) scale(1.05);
+    }
+
+    /* Reducir tamaño de letras gigantes en móviles para que no rompan la pantalla */
+    .Titulo-secundario {
+        font-size: 2.8rem;
+    }
+
+    .Eslogan {
+        font-size: 1.2rem;
+    }
+
+    .Imagen_titulo {
+        font-size: 4rem;
+        /* Ferva intermedio más pequeño */
+    }
+
+    .Titulo_principal_De__seccion_de_productos {
+        font-size: 2rem;
+    }
+
+    .Seccion-Conocenos-Titulo {
+        font-size: 2.2rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   12. VENTANA MODAL (POP-UP PARA AMPLIAR IMÁGENES)
+   Estilos de la ventana negra emergente cuando haces clic en la lupa
+   -------------------------------------------------------------------------- */
+/* Fondo oscuro que cubre toda la pantalla (overlay) */
+.modal-overlay {
+    display: none;
+    /* Oculto por defecto, el JavaScript lo vuelve visible */
+    position: fixed;
+    z-index: 2000;
+    /* Asegura que esté por encima del header que tiene z-index: 1000 */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    /* Negro semi-transparente */
+    backdrop-filter: blur(5px);
+    /* Desenfoca lo que está detrás */
+    justify-content: center;
+    /* Centra el contenido blanco (flexbox) */
+    align-items: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Clase que se agrega con JS para hacer visible el modal */
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* La caja blanca del centro que contiene la imagen y el texto */
+.modal-content {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    max-width: 600px;
+    width: 100%;
+    position: relative;
+    text-align: center;
+    transform: scale(0.8);
+    /* Empieza un poquito pequeña... */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Cuando está activo, la caja blanca crece a tamaño real (efecto pop) */
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+/* Botón (X) para cerrar en la esquina superior derecha */
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 2rem;
+    color: #999;
+    cursor: pointer;
+    line-height: 1;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: var(--primary-color);
+}
+
+/* La imagen cargada dentro del Modal */
+#modalImage {
+    max-width: 100%;
+    max-height: 60vh;
+    /* Máximo 60% del alto de la pantalla, para que no se corte */
+    border-radius: 10px;
+    object-fit: contain;
+    /* Ajusta la imagen entera dentro del cuadro blanco sin recortar */
+    margin-bottom: 20px;
+}
+
+/* Texto de descripción dentro del Modal */
+.modal-info {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--text-color);
+    padding: 0 10px;
+    line-height: 1.6;
+}

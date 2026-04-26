@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración básica de caracteres (para acentos y ñ) y viewport para dispositivos móviles -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña en el navegador web -->
+    <title>Colección - Ferva Accesorios</title>
+    <!-- Favicon: El ícono que aparece en la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="../IMG/LOgo antiguo.png ">
+    <!-- Hojas de estilo CSS que dan formato a la página general y específicamente a esta página de productos -->
+    <link rel="stylesheet" href="../remasteres page CSS/Remasteres.CSS">
+    <link rel="stylesheet" href="../remasteres page CSS/productos.css">
+    <!-- Importación de fuentes de Google Fonts (Inter y Outfit) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Encabezado de la página (Header) que contiene el menú de navegación principal -->
+    <header class="panel">
+        <div class="panel-container">
+            <!-- Navegación: Enlaces a las páginas del sitio. La clase 'active-link' resalta la página actual -->
+            <nav class="panel-links">
+                <a href="Remastered.html">Inicio</a>
+                <a href="productos.html" class="active-link">Productos</a>
+                <a href="conocenos.html">Conócenos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal de la página (Main) -->
+    <main class="page-wrapper">
+
+        <!-- Sección Hero de Productos: Banner principal de la página de productos (Imagen de fondo + Texto de bienvenida) -->
+        <section class="products-hero">
+            <!-- Capa oscura sobre la imagen de fondo para que el texto resalte -->
+            <div class="hero-overlay"></div>
+            <div class="products-hero-content">
+                <span class="hero-subtitle">Productos</span>
+                <h1 class="products-hero-title">Catálogo <span class="highlight-text">Ferva</span></h1>
+                <p class="products-hero-desc">Explora nuestra exclusiva selección de accesorios diseñados para realzar
+                    tu belleza y complementar tu estilo único.</p>
+                <!-- Indicador visual (flecha animada) que invita al usuario a hacer scroll hacia abajo -->
+                <div class="hero-scroll-indicator">
+                    <span>Descubre</span>
+                    <div class="scroll-arrow"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navegación por Categorías: Botones que llevan rápidamente a secciones específicas de la página (Anclas) -->
+        <nav class="category-filter-nav">
+            <ul class="filter-list">
+                <!-- Los href="#id" envían al usuario a la sección con ese id correspondiente -->
+                <li><a href="#monos" class="filter-btn">Moños</a></li>
+                <li><a href="#pulseras" class="filter-btn">Pulseras</a></li>
+                <li><a href="#anillos-collares" class="filter-btn">Anillos & Collares</a></li>
+                <li><a href="#varios" class="filter-btn">Otros Accesorios</a></li>
+            </ul>
+        </nav>
+
+        <!-- Contenedor general que agrupa todas las categorías de productos -->
+        <div class="catalog-container">
+
+            <!-- Categoría 1: Moños -->
+            <section id="monos" class="product-category">
+                <!-- Título y descripción de la categoría -->
+                <div class="category-header">
+                    <h2 class="category-title">Moños Exclusivos</h2>
+                    <p class="category-subtitle">El toque perfecto de distinción para tu cabello</p>
+                </div>
+
+                <!-- Contenedor en cuadrícula (Grid) para mostrar los productos de esta categoría -->
+                <div class="products-grid">
+
+                    <!-- Tarjeta individual de un producto (Artículo) -->
+                    <article class="product-card">
+                        <!-- Caja de la imagen del producto -->
+                        <div class="product-image-box">
+                            <!-- Etiqueta de novedad sobre la imagen -->
+                            <span class="product-badge badge-new">Nuevo</span>
+                            <img src="../IMG/mercancias 1.jpg" alt="Moño Elegante" class="product-img">
+                        </div>
+                        <!-- Información del producto: Nombre, descripción y precio -->
+                        <div class="product-info">
+                            <h3 class="product-name">Set de Moños Bicolor</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Dos
+                                moños pequeños tipo mezclilla azul con centro rosado, perfectos para un look casual y
+                                tierno.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$60.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 20.jpg" alt="Moño Floral" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Moño caricaturezco</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Moño
+                                caricaturezco para niñas</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$50.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <!-- Etiqueta de descuento (-15%) -->
+                            <span class="product-badge badge-sale">-15%</span>
+                            <img src="../IMG/mercancias 3.jpg" alt="Moño Velvet" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Set Moños y Mariposa</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Incluye
+                                un moño de estilo mezclilla con aplique de mariposa dorada y dos moñitos rosa pastel.
+                            </p>
+                            <div class="product-price-row">
+                                <!-- Precio con descuento y precio anterior tachado -->
+                                <span class="product-price">$85.00 <small>RD</small></span>
+                                <span class="product-price-old">$100.00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 4.jpg" alt="Moño Básico" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Dúo Moños Mezclilla-Rosa</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Eleva tu
+                                peinado con este par de moños elaborados en tela tipo mezclilla con detalles rosados.
+                            </p>
+                            <div class="product-price-row">
+                                <span class="product-price">$75.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <!-- Etiqueta de producto popular -->
+                            <span class="product-badge badge-popular">Popular</span>
+                            <img src="../IMG/mercancias 21.jpg" alt="Moño Perlas" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">moños con detalles coloridos</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Ideales
+                                para la princesa de la casa</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$60.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 6.jpg" alt="Moño Oscuro" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Moño Tipo Mezclilla</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Un moño
+                                grande decorativo con acabado texturado, acompañado de un hermoso pasador de mariposa
+                                brillante.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$55.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Categoría 2: Pulseras -->
+            <section id="pulseras" class="product-category">
+                <div class="category-header">
+                    <h2 class="category-title">Pulseras</h2>
+                    <p class="category-subtitle">Brazaletes que cuentan tu historia</p>
+                </div>
+
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge badge-new">Nuevo</span>
+                            <img src="../IMG/mercancias 5.jpg" alt="Pulsera" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Set de Pulseras Macramé</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Tres
+                                pulseras tejidas artesanalmente en vibrantes colores, con cuentas de perla, infinito y
+                                corazón.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$120.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 7.jpg" alt="Pulsera" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Set de pulseras variadas</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Pulseras
+                                de hilo con dijes de corazón y letras, ideales para combinar con cualquier look.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$75.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 18.jpg" alt="Pulsera" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Set Pack de pulseras Variados</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Pulseras
+                                de hilo variadas, piedras sinteticas y reales</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$55.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 5.jpg" alt="Pulsera" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Pulseras tejidas</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Pulseras
+                                tejidas con hilo y cuentas de colores, ideales para combinar con cualquier look.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$50.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge badge-popular">Popular</span>
+                            <img src="../IMG/Pulsera 1.jpeg" alt="Pulsera" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Pulseras pack estilista</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Un pack
+                                diseñado para quellas personas amantes del glamour</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$65.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Categoría 3: Collares -->
+            <section id="anillos-collares" class="product-category">
+                <div class="category-header">
+                    <h2 class="category-title">Collares</h2>
+                    <p class="category-subtitle">Detalles resplandecientes para tu día a día</p>
+                </div>
+
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 12.jpg" alt="Anillo" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Cadena Personalizada 'YULEINNY'</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Delicada
+                                cadena rosada elaborada a mano con cuentas y detalle de nombre personalizado.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$150.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/Accesorios 1.jpeg" alt="Collar" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Collar Flores Primavera</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Hermoso
+                                collar de cuentas combinadas en blanco y rosa con delicados acentos de flor.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$160.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge badge-sale">-20%</span>
+                            <img src="../IMG/Gemini_Generated_Image_ygfq9iygfq9iygfq.png" alt="Set" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Pack Pulseras Artesanales</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Conjunto
+                                de variadas pulseras con tejido tradicional colorido, estupendas para toda ocasión.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$95.00 <small>RD</small></span>
+                                <span class="product-price-old">$120.00</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 25.jpg" alt="Anillo" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Set de collares perlitas</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Conjunto
+                                de pulseras elásticas elaboradas con perlas brillantes y detalle personalizado.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$130.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Categoría 4: Otros Accesorios -->
+            <section id="varios" class="product-category">
+                <div class="category-header">
+                    <h2 class="category-title">Otros Accesorios</h2>
+                    <p class="category-subtitle">Comodidad y estilo para cualquier ocasión</p>
+                </div>
+
+                <div class="products-grid">
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/Accesorios 2.jpeg" alt="Accesorio" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Ganchos Mariposa Brillantes</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Dos
+                                pares de hermosas pinzas para cabello en forma de mariposa con un acabado escarchado.
+                            </p>
+                            <div class="product-price-row">
+                                <span class="product-price">$65.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <span class="product-badge badge-new">Nuevo</span>
+                            <img src="../IMG/mercancias 17.jpg" alt="Accesorio" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Cadena Negra Fina</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">Delicada
+                                cadena de cuentas oscuras con detalles metálicos, ideal para looks neutros.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$120.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/Accesorios 4.jpg" alt="Accesorio" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Brazaletes Étnicos Rígidos</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">
+                                Atractivas pulseras rústicas, forradas con diseños de tejido multicolor vibrantes.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$110.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <div class="product-image-box">
+                            <img src="../IMG/mercancias 14.jpg" alt="Accesorio" class="product-img">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Lazo Arcoíris con Adornos</h3>
+                            <p class="product-desc"
+                                style="color: #777; font-size: 0.95rem; margin-bottom: 10px; line-height: 1.4;">
+                                Encantador moño degradado multicolor. Las cintas colgantes complementan el adorno de
+                                maravilla.</p>
+                            <div class="product-price-row">
+                                <span class="product-price">$90.00 <small>RD</small></span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <!-- Banner de Call to Action (Llamado a la acción promocional): Invita al usuario a escribir por WhatsApp -->
+        <section class="promo-banner">
+            <div class="promo-content">
+                <h2>Escríbenos al WhatsApp</h2>
+                <p>Arma tu set combinando accesorios, contáctanos y hazte un cliente frecuente para obtener futuros
+                    descuentos especiales.</p>
+                <!-- Botón hacia WhatsApp -->
+                <a href="https://wa.me/18094205945" target="_blank" class="btn-promo">Escribir a WhatsApp</a>
+            </div>
+            <!-- Imagen decorativa en el banner promocional -->
+            <img class="promo-img" src="../IMG/mercancias 22.jpg" alt="Set de accesorios">
+        </section>
+
+    </main>
+
+    <!-- Pie de página (Footer) con información de la marca, enlaces y contacto -->
+    <footer class="pie-pagina">
+        <div class="footer-contenido">
+            <!-- Sección 1 del footer: Marca -->
+            <div class="footer-seccion">
+                <h3>Ferva Accesorios</h3>
+                <p>Brilla con estilo, Brilla con Ferva.</p>
+            </div>
+            <!-- Sección 2 del footer: Navegación de pie de página -->
+            <div class="footer-seccion">
+                <h3>Enlaces Rápidos</h3>
+                <div class="footer-links">
+                    <a href="Remastered.html">Inicio</a>
+                    <a href="productos.html">Productos</a>
+                    <a href="conocenos.html">Conócenos</a>
+                </div>
+            </div>
+            <!-- Sección 3 del footer: Datos de Contacto -->
+            <div class="footer-seccion">
+                <h3>Contacto</h3>
+                <p>Email: fernelyrosa22@gmail.com</p>
+                <p>Teléfono: 809-420-5945</p>
+            </div>
+        </div>
+        <!-- Derechos de Autor -->
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ferva Accesorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Modal para Ampliar Imágenes: Ventana oculta que se mostrará por JavaScript al hacer clic en un producto -->
+    <div id="imageModal" class="modal-overlay">
+        <div class="modal-content">
+            <!-- Botón (X) para cerrar -->
+            <span class="modal-close">&times;</span>
+            <!-- Etiqueta de la imagen que se cargará dinámicamente -->
+            <img id="modalImage" src="" alt="Imagen ampliada">
+            <!-- Etiqueta de la descripción que se cargará dinámicamente -->
+            <div id="modalInfo" class="modal-info"></div>
+        </div>
+    </div>
+
+    <!-- Script de accesibilidad externa -->
+    <script src="../JS/accessibility.js"></script>
+
+    <!-- Script interno para el funcionamiento interactivo de las tarjetas de productos y el Modal -->
+    <script>
+        // DOMContentLoaded: el código se ejecuta cuando todo el HTML está listo
+        document.addEventListener('DOMContentLoaded', () => {
+            // Variables que apuntan a los elementos del Modal
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalInfo = document.getElementById('modalInfo');
+            const closeBtn = document.querySelector('.modal-close');
+
+            // Bucle que recorre todas las cajas de imágenes de los productos
+            document.querySelectorAll('.product-image-box').forEach(box => {
+                // Obtiene la imagen dentro de la caja actual
+                const img = box.querySelector('.product-img');
+
+                // Si la imagen existe y la caja aún no tiene un overlay informativo creado
+                if (img && !box.querySelector('.overlay-info')) {
+
+                    // Creamos dinámicamente un div para el overlay que mostrará "Ampliar" y "Ordenar"
+                    const overlay = document.createElement('div');
+                    overlay.className = 'overlay-info'; // Le damos la clase CSS
+
+                    // Insertamos el código HTML de los botones dentro del overlay
+                    // Nota: el botón de 'Ordenar' redirige a WhatsApp y tiene event.stopPropagation() para evitar que se abra el modal también
+                    overlay.innerHTML = '<span class="btn-ampliar">🔍 Ampliar</span><span class="btn-ordenar" onclick="window.open(\'https://wa.me/18094205945\', \'_blank\'); event.stopPropagation(); event.preventDefault();">🛒 Ordenar</span>';
+
+                    // Agregamos el overlay a la caja de la imagen
+                    box.appendChild(overlay);
+                    box.style.cursor = 'pointer'; // Cambia el cursor a una manito
+
+                    // Agrega un evento 'click' a toda la caja para abrir el Modal (Ampliar)
+                    box.addEventListener('click', function (e) {
+                        e.preventDefault(); // Previene cualquier comportamiento por defecto
+
+                        // Toma la URL de la imagen en pequeño y la pone en el Modal
+                        modalImg.src = img.getAttribute('src');
+
+                        // Busca la descripción de ese mismo producto para ponerla en el Modal
+                        const card = this.closest('.product-card');
+                        const desc = card ? card.querySelector('.product-desc') : null;
+                        modalInfo.textContent = desc ? desc.textContent : '';
+
+                        // Muestra el Modal añadiendo la clase 'active'
+                        modal.classList.add('active');
+                    });
+                }
+            });
+
+            // Función encargada de ocultar y limpiar el Modal
+            const closeModal = () => {
+                modal.classList.remove('active'); // Oculta el modal
+                setTimeout(() => { modalImg.src = ''; }, 300); // Limpia la imagen tras la animación de CSS (300ms)
+            };
+
+            // Evento para cerrar el modal al presionar el botón 'X'
+            if (closeBtn) {
+                closeBtn.addEventListener('click', closeModal);
+            }
+
+            // Evento para cerrar el modal si se hace clic fuera del contenido del mismo (en el fondo oscuro)
+            if (modal) {
+                modal.addEventListener('click', function (e) {
+                    if (e.target === this) {
+                        closeModal();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- Configuración para asegurar que los caracteres especiales (como acentos) se muestren correctamente -->
+    <meta charset="UTF-8">
+    <!-- Viewport necesario para que la página sea responsiva en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Título de la pestaña en el navegador web -->
+    <title>Conócenos - Ferva Accesorios</title>
+    <!-- Favicon: El pequeño ícono al lado del título en la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="../IMG/LOgo antiguo.png`">
+
+    <!-- Archivo CSS principal con estilos compartidos (como header, footer, fuentes) -->
+    <link rel="stylesheet" href="../remasteres page CSS/Remasteres.CSS">
+    <!-- Archivo CSS específico para darle diseño único a esta página de Conócenos -->
+    <link rel="stylesheet" href="../remasteres page CSS/conocenos.css">
+
+    <!-- Fuentes tipográficas de Google Fonts (Inter para texto normal, Outfit para títulos) -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Librería FontAwesome para poder usar íconos vectoriales (ej: la diana, el ojo, el diamante en la sección Misión/Visión) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Encabezado de navegación (Header) que se queda fijo en la parte superior -->
+    <header class="panel">
+        <div class="panel-container">
+            <nav class="panel-links">
+                <!-- Enlaces a las páginas del sitio. La clase 'active-link' resalta la página en la que estamos -->
+                <a href="Remastered.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="conocenos.html" class="active-link">Conócenos</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenedor principal de la página. Tiene un margen superior para no quedar oculto por el menú fijo -->
+    <main class="page-wrapper">
+
+        <!-- Banner Principal de la página Conócenos (Hero Section) -->
+        <section class="about-hero">
+            <!-- Capa oscura/degradada sobre la imagen de fondo -->
+            <div class="about-hero-bg"></div>
+            <!-- Contenedor del texto del banner -->
+            <div class="about-hero-content">
+                <span class="about-subtitle">Sobre Nosotros</span>
+                <!-- Título principal de la sección. La palabra "Esencia" está resaltada con la clase highlight-text -->
+                <h1 class="about-title">Nuestra <span class="highlight-text">Esencia</span></h1>
+                <p class="about-desc">En Ferva Accesorios, creemos que cada detalle cuenta para contar tu historia.
+                    Descubre quiénes somos y por qué amamos lo que hacemos.</p>
+            </div>
+        </section>
+
+        <!-- Sección de "Nuestra Historia" (Muestra texto de un lado y una imagen del otro) -->
+        <section class="historia-section">
+            <div class="historia-container">
+                <!-- Columna de texto con la historia de la marca -->
+                <div class="historia-texto">
+                    <h2>Nuestra Historia</h2>
+                    <p>Todo comenzó con una simple idea: brindar accesorios que no solo complementen un outfit, sino que
+                        expresen la personalidad única de quien los lleva.</p>
+                    <p>Con dedicación, pasión y un compromiso inquebrantable con la calidad, Ferva nació para
+                        convertirse en tu aliado de estilo. Cada pieza en nuestro catálogo es seleccionada
+                        meticulosamente para asegurar que resplandezcas en cualquier ocasión.</p>
+                    <!-- Sección de "firma" para darle un toque más personal al texto -->
+                    <div class="firma">
+                        <span class="firma-nombre">Fundadores de Ferva</span>
+                        <span class="firma-puesto">Luisa Ayala y Fernely De la Rosa</span>
+                    </div>
+                </div>
+                <!-- Columna con la imagen de la historia -->
+                <div class="historia-imagen">
+                    <img src="../IMG/premium_photo-1664288966401-a533f862d3a0.avif" alt="Fundación Ferva"
+                        class="img-historia">
+                    <!-- Div vacío usado para crear un borde decorativo (cuadro dorado) detrás de la imagen usando CSS -->
+                    <div class="img-decoration"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Misión, Visión y Valores (Mostradas como tarjetas separadas) -->
+        <section class="mvv-section">
+            <div class="mvv-container">
+
+                <!-- Tarjeta 1: Misión -->
+                <div class="mvv-card">
+                    <!-- Ícono de objetivo/diana usando FontAwesome -->
+                    <div class="mvv-icon">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <h3>Nuestra Misión</h3>
+                    <p>Ser una marca confiable en accesorios de moda, ofreciendo productos de alta calidad y diseños
+                        únicos que empoderen la individualidad y el estilo de nuestros clientes.</p>
+                </div>
+
+                <!-- Tarjeta 2: Visión (Resaltada visualmente con la clase mvv-card-highlight para que destaque en el centro) -->
+                <div class="mvv-card mvv-card-highlight">
+                    <!-- Ícono de un ojo -->
+                    <div class="mvv-icon">
+                        <i class="fa-regular fa-eye"></i>
+                    </div>
+                    <h3>Nuestra Visión</h3>
+                    <p>Expandir nuestra presencia, siendo reconocidos por la innovación y por establecer nuevas
+                        tendencias que definan el futuro de la joyería y los accesorios.</p>
+                </div>
+
+                <!-- Tarjeta 3: Valores -->
+                <div class="mvv-card">
+                    <!-- Ícono de diamante/gema -->
+                    <div class="mvv-icon">
+                        <i class="fa-regular fa-gem"></i>
+                    </div>
+                    <h3>Nuestros Valores</h3>
+                    <!-- Lista de valores -->
+                    <ul class="valores-lista">
+                        <li><strong>Calidad:</strong> Garantía en cada pieza.</li>
+                        <li><strong>Innovación:</strong> Creación constante.</li>
+                        <li><strong>Integridad:</strong> Transparencia total.</li>
+                        <li><strong>Pasión:</strong> Amor por lo que hacemos.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección Final de Calidad (Un banner que te invita a ir a la tienda) -->
+        <section class="calidad-section">
+            <!-- Capa oscura sobre la imagen de fondo -->
+            <div class="calidad-overlay"></div>
+            <!-- Contenido textual centrado -->
+            <div class="calidad-contenido">
+                <h2>Compromiso con la Excelencia</h2>
+                <p>Cada accesorio está elaborado con materiales seleccionados y procesos de control rigurosos. Creemos
+                    que el lujo debe ser accesible, sin comprometer nunca la durabilidad ni el diseño de nuestras
+                    creaciones.</p>
+                <!-- Botón de llamado a la acción que redirige a la página de productos -->
+                <a href="productos.html" class="btn-primary">Explorar Catálogo</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página (Footer) con información de la marca, enlaces de navegación y datos de contacto -->
+    <footer class="pie-pagina">
+        <div class="footer-contenido">
+            <!-- Sección 1: Marca -->
+            <div class="footer-seccion">
+                <h3>Ferva Accesorios</h3>
+                <p>Brilla con estilo, Brilla con Ferva.</p>
+            </div>
+            <!-- Sección 2: Enlaces rápidos de navegación -->
+            <div class="footer-seccion">
+                <h3>Enlaces Rápidos</h3>
+                <div class="footer-links">
+                    <a href="Remastered.html">Inicio</a>
+                    <a href="productos.html">Productos</a>
+                    <a href="conocenos.html">Conócenos</a>
+                </div>
+            </div>
+            <!-- Sección 3: Contacto -->
+            <div class="footer-seccion">
+                <h3>Contacto</h3>
+                <p>Email: fernelyrosa22@gmail.com</p>
+                <p>Teléfono: 809-420-5945</p>
+            </div>
+        </div>
+        <!-- Derechos de Autor (Copyright) -->
+        <div class="footer-bottom">
+            <p>&copy; 2024 Ferva Accesorios. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Script externo para funciones de accesibilidad (Por ejemplo, atajos de teclado o lectura en pantalla si está configurado) -->
+    <script src="../JS/accessibility.js"></script>
+</body>
+
+</html>
